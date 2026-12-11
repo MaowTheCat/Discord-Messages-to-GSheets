@@ -158,6 +158,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+C:\Users\RobComp\Documents\GitHub\Discord-Messages-to-GSheets\discord-messages-to-gsheets-a1b5c2a3f0b1.json
 
 # Conda environments
 conda-meta/
@@ -221,3 +222,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+discord-messages-to-gsheets-a1b5c2a3f0b1.json
