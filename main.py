@@ -5,13 +5,14 @@ import os
 from dotenv import load_dotenv
 import logging
 
+load_dotenv()
+
 # Connecting gspread to the Google Sheet
-gc = gspread.service_account(filename="discord-messages-to-gsheets-a1b5c2a3f0b1.json") # Insert the file location of your service account json file here
+gc = gspread.service_account(filename=os.getenv('SERVICE_ACCOUNT_FILE')) # Insert the file location of your service account json file here
 sh = gc.open("Testing for Discord-Messages-to-GSheets") # Insert the name of your Google Sheet here
 print(sh.sheet1.get('A1')) # Test to see if the Google Sheet is being accessed correctly
 
 # Connecting to Discord
-load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
 # Discord Setup
 handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
