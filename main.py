@@ -26,4 +26,21 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 async def on_ready():
     print(f"We are ready to go in, {bot.user.name}")
 
+@bot.event
+async def on_message(message: discord.Message):
+    if message.author == bot.user:
+        return
+
+    for embed in message.embeds:
+        print("Title:", embed.title)
+        print("Description:", embed.description)
+
+        for field in embed.fields:
+            print(f"Field '{field.name}': {field.value} (inline={field.inline})")
+
+    await bot.process_commands(message)
+
+    # Append the message to the Google Sheet
+    sh.sheet1.update_acell("A1", "it's down there somewhere, let me take another look.")
+
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
