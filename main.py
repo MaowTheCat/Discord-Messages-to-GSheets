@@ -114,6 +114,7 @@ async def on_message(message: discord.Message):
             ]
 
             append_to_table(sh.sheet1, row, start_col="A", end_col="D", start_row=2)
+            await message.add_reaction("✅")
 
     await bot.process_commands(message)
 
